@@ -250,7 +250,7 @@
             RU: {
                 navHome: "Главная", navChapters: "Главы", navLore: "Вселенная", navChat: "Таверна", navProfile: "Профиль", navAdmin: "Админ+",
                 heroSub: "В начале времен Единый Бог-Творец сотворил 18 001 мир и 5 Божественных Измерений. Следуйте за Наследным Принцем Расса Ди Ариэном сквозь эпохи, битвы Империй и тайны Первородных Богов.",
-                readNow: "📖 Читать сейчас", worldBibleBtn: "📜 Библия Мира & Лор", vipBtn: "👑 VIP Доступ",
+                readNow: "📖 Читать сейчас", worldBibleBtn: "📜 Библия Лора", vipBtn: "👑 VIP Доступ",
                 publishedChapters: "📚 Опубликованные главы", allChapters: "Все главы →", openBtn: "Читать →",
                 tocTitle: "📖 Оглавление Новеллы", tocSub: "Выберите главу для чтения и живой озвучки", subscribeBtn: "🔔 Подписаться",
                 backToChapters: "← К списку глав", textColor: "Цвет текста:",
@@ -259,7 +259,7 @@
                 flameHeader: "🔥 Зажгите Священное Пламя Фэнтези в поддержку главы:",
                 flameBlue: "Синее Пламя Луны", flamePurple: "Астральное Пламя", flamePink: "Пламя Феникса", flameGold: "Золотое Пламя Бога",
                 commentsHeader: "💬 Комментарии, Стикеры и GIF", stickersLabel: "✨ Стикеры новеллы:", sendBtn: "Отправить",
-                loreTabBible: "📜 Полная Библия Мира (Разделы I–V)", loreTabChars: "🦸 Персонажи & 🔒 Спойлер-папки",
+                loreTabBible: "📜 Библия Лора (без спойлеров)", loreTabChars: "🦸 Персонажи & 🔒 Спойлер-папки",
                 chatTabReaders: "🍻 Живой Чат Читателей", chatTabSupport: "🛡️ Поддержка (24ч Авто-ответ)",
                 changeAvatarBtn: "📷 Сменить аватарку", activateVipBtn: "👑 Активировать VIP", logoutBtn: "Выйти",
                 changePassTitle: "🔑 Изменить мой пароль аккаунта", savePassBtn: "Сохранить новый пароль",
@@ -268,7 +268,7 @@
             EN: {
                 navHome: "Home", navChapters: "Chapters", navLore: "Universe", navChat: "Tavern", navProfile: "Profile", navAdmin: "Admin+",
                 heroSub: "In the beginning of time, the One Creator forged 18,001 worlds and 5 Divine Dimensions. Follow Crown Prince Rassa Di Arien across epochs, Imperial wars, and the secrets of Original Gods.",
-                readNow: "📖 Read Now", worldBibleBtn: "📜 World Bible & Lore", vipBtn: "👑 VIP Access",
+                readNow: "📖 Read Now", worldBibleBtn: "📜 Lore Bible", vipBtn: "👑 VIP Access",
                 publishedChapters: "📚 Published Chapters", allChapters: "All Chapters →", openBtn: "Read →",
                 tocTitle: "📖 Table of Contents", tocSub: "Select a chapter for reading & live voice narration", subscribeBtn: "🔔 Subscribe",
                 backToChapters: "← Back to Chapters", textColor: "Text Color:",
@@ -277,7 +277,7 @@
                 flameHeader: "🔥 Ignite the Sacred Fantasy Flame to Support the Chapter:",
                 flameBlue: "Blue Moon Flame", flamePurple: "Astral Flame", flamePink: "Phoenix Flame", flameGold: "Golden God Flame",
                 commentsHeader: "💬 Reader Comments, Stickers & GIFs", stickersLabel: "✨ Novel Stickers:", sendBtn: "Send",
-                loreTabBible: "📜 Complete World Bible (Sections I–V)", loreTabChars: "🦸 Characters & 🔒 Spoiler Folders",
+                loreTabBible: "📜 Lore Bible (spoiler-free)", loreTabChars: "🦸 Characters & 🔒 Spoiler Folders",
                 chatTabReaders: "🍻 Live Readers Tavern", chatTabSupport: "🛡️ Support (24h Auto-Reply)",
                 changeAvatarBtn: "📷 Change Avatar", activateVipBtn: "👑 Activate VIP", logoutBtn: "Log Out",
                 changePassTitle: "🔑 Change My Account Password", savePassBtn: "Save New Password",
@@ -734,7 +734,7 @@
                 { id: "sub-1", user: "StarReader_VIP", channel: "Telegram", contact: "@star_reader", date: "07.11.2026" }
             ],
             liveChatMessages: [
-                { id: "lc-1", user: "StarReader_VIP", role: "premium", avatar: DEFAULT_CREST_SVG, frameClass: "frame-gold", text: "Всем привет! Новая Библия Мира и 30 Столпов прописаны невероятно круто! 🔥", time: "19:40" },
+                { id: "lc-1", user: "StarReader_VIP", role: "premium", avatar: DEFAULT_CREST_SVG, frameClass: "frame-gold", text: "Всем привет! Новая Библия Лора и 30 Столпов прописаны невероятно круто! 🔥", time: "19:40" },
                 { id: "lc-2", user: "Помощница Автора", role: "subadmin", avatar: DEFAULT_CREST_SVG, frameClass: "frame-astral-ring", text: "Добро пожаловать в Таверну! По всем вопросам пишите во вкладку Поддержки 🛡️", time: "19:45" }
             ],
             supportSettings: {
@@ -3565,6 +3565,175 @@
         }
 
         initApp().catch(e => { console.error('Init error', e); try { window.router.render(); } catch (_) {} });
+    </script>
+    <!-- ================================================================
+         ЗАЩИТА КОНТЕНТА ОТ СКРИНШОТОВ, ЗАПИСИ ЭКРАНА И КОПИРОВАНИЯ
+         Важно: браузер не даёт сайту на 100% запретить скриншот или запись
+         экрана (это функции ОС/телефона). Поэтому защита многослойная:
+         1) блокировка копирования, выделения, печати, сохранения, DevTools;
+         2) затемнение контента при PrintScreen / Win+Shift+S / Cmd+Shift+3-5,
+            при уходе со вкладки и потере фокуса (так работают «ножницы» и
+            большинство программ записи);
+         3) невидимо-видимый водяной знак с ником и ID читателя поверх текста:
+            любая утёкшая картинка или видео сразу показывает, чей это аккаунт.
+         Автор (вошедший как admin/subadmin) от ограничений освобождён.
+         ================================================================ -->
+    <style id="anti-capture-css">
+        body.ac-on #app-container, body.ac-on #app-container * {
+            -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+        }
+        body.ac-on #app-container input, body.ac-on #app-container textarea, body.ac-on #app-container [contenteditable="true"] {
+            -webkit-user-select: text; user-select: text;
+        }
+        body.ac-on img, body.ac-on video { -webkit-user-drag: none; user-drag: none; pointer-events: auto; }
+        #ac-shield {
+            position: fixed; inset: 0; z-index: 2147483646; display: none;
+            background: #000; color: #e2e8f0; align-items: center; justify-content: center;
+            text-align: center; padding: 24px; font: 700 15px/1.6 'Inter', sans-serif;
+        }
+        body.ac-shielded #ac-shield { display: flex; }
+        body.ac-shielded #app-container { filter: blur(40px) brightness(0); }
+        #ac-watermark {
+            position: fixed; inset: 0; z-index: 2147483645; pointer-events: none;
+            opacity: 0.07; mix-blend-mode: difference; display: none;
+        }
+        body.ac-on.ac-reading #ac-watermark { display: block; }
+        @media print {
+            html, body { background: #fff !important; }
+            body > *:not(#ac-print-note) { display: none !important; }
+            #ac-print-note { display: block !important; }
+        }
+        #ac-print-note { display: none; font: 700 20px/1.5 serif; color: #000; padding: 40px; text-align: center; }
+    </style>
+    <div id="ac-print-note">18 000 + 1 ETERNITY — печать и сохранение материалов запрещены. / Printing is disabled.</div>
+    <div id="ac-watermark" aria-hidden="true"></div>
+    <div id="ac-shield" role="alert">
+        <div>
+            <svg width="56" height="56" viewBox="0 0 64 64" fill="none" style="margin:0 auto 14px;display:block;filter:drop-shadow(0 0 10px rgba(245,158,11,.55))" aria-hidden="true"><defs><linearGradient id="acGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDE68A"/><stop offset=".5" stop-color="#F59E0B"/><stop offset="1" stop-color="#B45309"/></linearGradient></defs><path d="M32 5 L54 13 V30 C54 44 44 54 32 59 C20 54 10 44 10 30 V13 Z" stroke="url(#acGold)" stroke-width="2.2" stroke-linejoin="round"/><path d="M32 18 L34.6 28.4 L45 31 L34.6 33.6 L32 44 L29.4 33.6 L19 31 L29.4 28.4 Z" stroke="url(#acGold)" stroke-width="1.6" stroke-linejoin="round"/><circle cx="32" cy="31" r="1.6" fill="#FDE68A"/></svg>
+            <div id="ac-shield-text">Контент скрыт для защиты авторских прав.<br>Нажмите сюда или вернитесь на вкладку, чтобы продолжить чтение.</div>
+        </div>
+    </div>
+    <script>
+    (function () {
+        const SHIELD_MS = 1600;
+        const isStaff = () => {
+            const u = window.appState?.user;
+            return !!(u && (u.role === 'admin' || u.role === 'subadmin') && u.isOwnerAuthenticated);
+        };
+        const isEn = () => (window.appState?.lang || 'RU') === 'EN';
+        const body = document.body;
+        const shield = document.getElementById('ac-shield');
+        let shieldTimer = null;
+
+        function shieldText() {
+            const el = document.getElementById('ac-shield-text');
+            if (el) el.innerHTML = isEn()
+                ? 'Content hidden to protect the author\'s copyright.<br>Tap here or return to the tab to keep reading.'
+                : 'Контент скрыт для защиты авторских прав.<br>Нажмите сюда или вернитесь на вкладку, чтобы продолжить чтение.';
+        }
+        function raiseShield(ms) {
+            if (isStaff()) return;
+            shieldText();
+            body.classList.add('ac-shielded');
+            clearTimeout(shieldTimer);
+            if (ms) shieldTimer = setTimeout(lowerShield, ms);
+        }
+        function lowerShield() {
+            if (document.visibilityState !== 'visible' || !document.hasFocus()) return;
+            body.classList.remove('ac-shielded');
+        }
+        shield.addEventListener('click', () => { body.classList.remove('ac-shielded'); });
+
+        // Затираем буфер обмена (PrintScreen в Windows кладёт снимок туда)
+        function wipeClipboard() {
+            try { navigator.clipboard && navigator.clipboard.writeText(' ').catch(() => {}); } catch (e) {}
+        }
+
+        function sync() {
+            const staff = isStaff();
+            body.classList.toggle('ac-on', !staff);
+            if (staff) body.classList.remove('ac-shielded');
+            // водяной знак — только там, где идёт чтение (главы, манхва, галерея)
+            const hash = location.hash || '';
+            const reading = !!document.getElementById('novel-text-content') || /chapter|manhwa|gallery|lore|read/i.test(hash);
+            body.classList.toggle('ac-reading', reading);
+            renderWatermark();
+        }
+
+        let lastMark = '';
+        function renderWatermark() {
+            const wm = document.getElementById('ac-watermark');
+            if (!wm) return;
+            const u = window.appState?.user || {};
+            const who = (u.role && u.role !== 'guest') ? (u.name || 'reader') : (isEn() ? 'guest' : 'гость');
+            const id = u.uid || u.id || '';
+            const stamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
+            const label = `18000+1 ETERNITY · ${who}${id ? ' · ' + String(id).slice(0, 8) : ''} · ${stamp}`;
+            if (label === lastMark) return;
+            lastMark = label;
+            const esc = label.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="220"><text x="10" y="120" transform="rotate(-24 210 110)" font-family="sans-serif" font-size="15" font-weight="700" fill="#ffffff">${esc}</text></svg>`;
+            wm.style.backgroundImage = `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
+            wm.style.backgroundRepeat = 'repeat';
+        }
+
+        // --- Блокировки ввода ---
+        const allowField = (t) => t && t.closest && t.closest('input, textarea, [contenteditable="true"]');
+        document.addEventListener('contextmenu', e => { if (!isStaff() && !allowField(e.target)) e.preventDefault(); });
+        ['copy', 'cut'].forEach(ev => document.addEventListener(ev, e => {
+            if (isStaff() || allowField(e.target)) return;
+            e.preventDefault();
+            try { e.clipboardData && e.clipboardData.setData('text/plain', '18 000 + 1 ETERNITY — копирование запрещено / copying is disabled'); } catch (_) {}
+        }));
+        document.addEventListener('dragstart', e => { if (!isStaff() && e.target && /^(IMG|VIDEO|A)$/.test(e.target.tagName)) e.preventDefault(); });
+        document.addEventListener('selectstart', e => { if (!isStaff() && !allowField(e.target)) e.preventDefault(); });
+
+        document.addEventListener('keydown', e => {
+            if (isStaff()) return;
+            const k = (e.key || '').toLowerCase();
+            const mod = e.ctrlKey || e.metaKey;
+            // PrintScreen
+            if (k === 'printscreen' || e.keyCode === 44) { raiseShield(SHIELD_MS); wipeClipboard(); return; }
+            // Windows: Win+Shift+S (ножницы); macOS: Cmd+Shift+3/4/5/6 — гасим экран заранее, как только зажаты модификаторы
+            if (e.shiftKey && (e.metaKey || k === 'meta' || k === 'os')) { raiseShield(SHIELD_MS); }
+            if (e.metaKey && e.shiftKey && ['3', '4', '5', '6', 's'].includes(k)) { e.preventDefault(); raiseShield(SHIELD_MS); return; }
+            // Печать, сохранение, исходник, копирование, выделить всё
+            if (mod && ['p', 's', 'u', 'c', 'x', 'a'].includes(k) && !allowField(e.target)) { e.preventDefault(); if (k === 'p') raiseShield(SHIELD_MS); return; }
+            // DevTools
+            if (k === 'f12' || (mod && e.shiftKey && ['i', 'j', 'c', 'k'].includes(k)) || (e.metaKey && e.altKey && ['i', 'j', 'c', 'u'].includes(k))) { e.preventDefault(); return; }
+        }, true);
+        document.addEventListener('keyup', e => {
+            if (isStaff()) return;
+            if ((e.key || '').toLowerCase() === 'printscreen' || e.keyCode === 44) { raiseShield(SHIELD_MS); wipeClipboard(); }
+        }, true);
+
+        // --- Потеря фокуса / уход со вкладки: так срабатывают «Ножницы», Game Bar, OBS-оверлеи и т.п. ---
+        window.addEventListener('blur', () => raiseShield(0));
+        window.addEventListener('focus', () => setTimeout(lowerShield, 150));
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') raiseShield(0); else setTimeout(lowerShield, 150);
+        });
+        window.addEventListener('beforeprint', () => raiseShield(0));
+        window.addEventListener('afterprint', () => setTimeout(lowerShield, 300));
+
+        // --- Запрет захвата экрана из самой страницы (расширения, встроенные скрипты) ---
+        try {
+            if (navigator.mediaDevices && navigator.mediaDevices.getDisplayMedia) {
+                const orig = navigator.mediaDevices.getDisplayMedia.bind(navigator.mediaDevices);
+                navigator.mediaDevices.getDisplayMedia = function () {
+                    if (!isStaff()) return Promise.reject(new DOMException('Screen capture is disabled on this site', 'NotAllowedError'));
+                    return orig.apply(this, arguments);
+                };
+            }
+        } catch (e) {}
+
+        // Синхронизация с ролью пользователя и текущим разделом
+        window.addEventListener('hashchange', sync);
+        setInterval(sync, 3000);
+        const app = document.getElementById('app-container');
+        if (app && window.MutationObserver) new MutationObserver(() => { clearTimeout(window._acSyncT); window._acSyncT = setTimeout(sync, 120); }).observe(app, { childList: true });
+        sync();
+    })();
     </script>
 </body>
 </html>
